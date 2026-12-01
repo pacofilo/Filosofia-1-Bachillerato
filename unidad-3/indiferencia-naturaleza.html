@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>La indiferencia de la naturaleza</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Literata:ital,opsz,wght@0,7..72,400;0,7..72,600;1,7..72,400&family=Hanken+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+<style>
+/* VOICE: sobrio, de lámina de historia natural; serio, sin truculencia.
+   IDEA: un cuaderno de campo de naturalista con fichas numeradas de casos.
+   PICTURE: cabecera con un hongo brotando de una hormiga aferrada a una hoja (SVG propio).
+   COLOUR and TYPE: verde bosque profundo + hueso; acento ámbar para vídeos. Literata + Hanken Grotesk.
+   LAYOUT: cabecera a sangre, introducción, siete fichas en una columna legible, cierre filosófico. */
+:root{color-scheme:light dark;--bg:light-dark(#f6f4ee,#0f1612);--ink:light-dark(#16201a,#e9ece6);--mute:light-dark(#4f5c53,#a8b4ab);--line:light-dark(#d9d6cc,#26332b);--card:light-dark(#ffffff,#16211b);--deep:#173226;--acc:light-dark(#9a5b00,#f0b24a);--leaf:#3f7a4f}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 "Hanken Grotesk",system-ui,sans-serif;overflow-x:clip}
+.band{padding:clamp(28px,4vw,64px) max(5vw,16px)}
+.wrap{max-width:860px;margin:0 auto}
+h1,h2,h3{font-family:Literata,Georgia,serif;font-weight:600;line-height:1.1;text-wrap:balance;margin:0 0 .45em}
+h1{font-size:clamp(34px,5.4vw,52px)}h2{font-size:clamp(26px,3.6vw,34px)}h3{font-size:20px;margin-top:1.3em}
+p{margin:.4em 0 1em}
+.hero{background:var(--deep);color:#eef2ea}
+.hero .wrap{max-width:1100px;display:grid;grid-template-columns:minmax(0,1.15fr) minmax(0,1fr);gap:clamp(20px,4vw,48px);align-items:center}
+.hero p{color:#c9d6cc;max-width:58ch}
+.hero blockquote{margin:1.2em 0 0;font:italic 20px/1.4 Literata,serif;color:#f3d9a6;border-left:3px solid #f0b24a;padding-left:14px}
+.hero svg{width:100%;height:auto;display:block}
+.case{border-top:1px solid var(--line);padding:clamp(28px,4vw,48px) 0}
+.case:first-child{border-top:0}
+.num{font:600 15px "Hanken Grotesk",sans-serif;color:var(--acc);margin-bottom:6px}
+.sci{font-style:italic;color:var(--mute);font-weight:400}
+.vids{display:grid;gap:10px;margin:14px 0 4px}
+.vid{display:flex;gap:12px;align-items:flex-start;padding:12px 14px;border:1px solid var(--line);border-radius:6px;background:var(--card);color:inherit;text-decoration:none;min-height:44px}
+.vid:hover{border-color:var(--acc)}
+.vid:focus-visible{outline:3px solid var(--acc);outline-offset:2px}
+.play{flex:none;width:28px;height:28px;border-radius:50%;background:var(--acc);display:grid;place-items:center;margin-top:2px}
+.play::after{content:"";border-left:9px solid var(--bg);border-top:6px solid transparent;border-bottom:6px solid transparent;margin-left:3px}
+.vid b{display:block;font-weight:600}
+.vid span{color:var(--mute);font-size:15px}
+.deep{background:var(--card);border:1px solid var(--line);border-radius:8px;padding:clamp(18px,3vw,28px);margin-top:20px}
+ol.steps{padding-left:1.3em;margin:.4em 0 1em}ol.steps li{margin:.45em 0}
+.aside{border-left:3px solid var(--leaf);padding:2px 0 2px 14px;color:var(--mute)}
+.warn{font-size:15px;color:var(--mute);border:1px dashed var(--line);border-radius:6px;padding:10px 14px}
+nav.scroll{display:flex;gap:8px;overflow-x:auto;padding-bottom:4px}
+nav.scroll a{flex:none;font-size:15px;color:var(--ink);text-decoration:none;border:1px solid var(--line);border-radius:999px;padding:8px 14px;min-height:40px}
+nav.scroll a:hover{border-color:var(--acc)}
+.foot{background:var(--deep);color:#e6ece4}
+.foot p{color:#c9d6cc;max-width:66ch}
+@media(max-width:700px){.hero .wrap{grid-template-columns:minmax(0,1fr)}.hero svg{max-width:360px;margin:0 auto}}
+@media(min-width:900px){nav.scroll{position:sticky;top:0;background:var(--bg);padding:10px 0;z-index:5}}
+@media (prefers-reduced-motion:no-preference){.spore{animation:fall 6s linear infinite}@keyframes fall{from{transform:translateY(0);opacity:.9}to{transform:translateY(120px);opacity:0}}}
+</style>
+</head>
+<body>
+
+<header class="band hero">
+  <div class="wrap">
+    <div>
+      <h1>La indiferencia de la naturaleza</h1>
+      <p>En <em>El río del Edén</em> (1995), Richard Dawkins describe el sufrimiento que llena la naturaleza: animales devorados vivos, parásitos, hambre. Ya Darwin se preguntaba cómo un Dios bondadoso habría creado avispas que ponen sus huevos dentro de orugas vivas. La conclusión de Dawkins es que el universo tiene justo las propiedades que esperaríamos si no hubiera diseño, ni propósito, ni bien, ni mal.</p>
+      <blockquote>Solo «ciega e implacable indiferencia».</blockquote>
+    </div>
+    <svg viewBox="0 0 400 340" role="img" aria-label="Hormiga aferrada a una hoja con el tallo de un hongo brotándole de la cabeza">
+      <defs><linearGradient id="lf" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#5f9b68"/><stop offset="1" stop-color="#2c5a3a"/></linearGradient></defs>
+      <path d="M20 250 C 120 150, 280 140, 390 210 C 290 270, 140 300, 20 250 Z" fill="url(#lf)"/>
+      <path d="M20 250 C 150 215, 270 205, 390 210" stroke="#a9cfa4" stroke-width="3" fill="none"/>
+      <path d="M120 236 l-14 -26 M180 226 l-10 -30 M240 218 l-6 -30 M300 214 l0 -28" stroke="#a9cfa4" stroke-width="1.5" opacity=".6"/>
+      <g transform="translate(205 212)">
+        <ellipse cx="-46" cy="18" rx="30" ry="17" fill="#2a1d15"/>
+        <ellipse cx="-12" cy="16" rx="13" ry="10" fill="#33241a"/>
+        <circle cx="12" cy="12" r="13" fill="#3b2a1e"/>
+        <path d="M22 18 q8 6 6 14" stroke="#3b2a1e" stroke-width="4" fill="none" stroke-linecap="round"/>
+        <path d="M-12 24 l-14 22 M-6 25 l2 26 M-18 22 l-34 20" stroke="#2a1d15" stroke-width="3" stroke-linecap="round"/>
+        <path d="M12 0 C 14 -40, 4 -80, 18 -122" stroke="#d9c79a" stroke-width="5" fill="none" stroke-linecap="round"/>
+        <ellipse cx="18" cy="-126" rx="9" ry="13" fill="#e8b860"/>
+        <circle class="spore" cx="12" cy="-110" r="2.2" fill="#f3d9a6"/>
+        <circle class="spore" cx="28" cy="-104" r="1.8" fill="#f3d9a6" style="animation-delay:2s"/>
+        <circle class="spore" cx="20" cy="-98" r="2" fill="#f3d9a6" style="animation-delay:4s"/>
+      </g>
+    </svg>
+  </div>
+</header>
+
+<main class="band">
+  <div class="wrap">
+    <p>Los mejores ejemplos de esta indiferencia son los parásitos que manipulan el comportamiento de su huésped. Estos son los casos más famosos, cada uno con vídeos de canales fiables (BBC, National Geographic, Deep Look) cuando los hay.</p>
+    <p class="warn">Algunos vídeos, sobre todo los de la avispa esmeralda y la oruga guardaespaldas, pueden impresionar. Los de la BBC y Deep Look son los más adecuados para proyectar en clase.</p>
+    <nav class="scroll" aria-label="Casos">
+      <a href="#hormiga">Hormiga</a><a href="#cucaracha">Cucaracha</a><a href="#caracol">Caracol</a><a href="#oruga">Oruga</a><a href="#grillo">Grillo</a><a href="#mariquita">Mariquita</a><a href="#darwin">Darwin</a>
+    </nav>
+
+    <article class="case" id="hormiga">
+      <div class="num">Caso 1</div>
+      <h2>La hormiga zombi <span class="sci">(hongo Ophiocordyceps)</span></h2>
+      <p>El hongo invade a la hormiga y la obliga a subir a una planta y aferrarse a ella con las mandíbulas. Allí muere, y del cuerpo le brota un tallo que suelta esporas sobre las hormigas de abajo.</p>
+      <div class="vids">
+        <a class="vid" href="https://www.youtube.com/watch?v=XuKjBIBBAL8" target="_blank" rel="noopener"><i class="play"></i><div><b>Cordyceps: attack of the killer fungi</b><span>BBC, Planet Earth, con David Attenborough. Cómo el hongo invade el cuerpo de un insecto para crecer.</span></div></a>
+        <a class="vid" href="https://www.youtube.com/watch?v=fNDqfY6nQpg" target="_blank" rel="noopener"><i class="play"></i><div><b>Mind-Controlling Cordyceps Turn Insects into Zombies</b><span>BBC Earth.</span></div></a>
+      </div>
+      <div class="deep">
+        <h3 style="margin-top:0">¿Cuál es el objetivo de la hormiga zombi?</h3>
+        <p>La hormiga no tiene ningún objetivo. El «objetivo» es del hongo, y sin propósito consciente: reproducirse.</p>
+        <h3>Lo que hace el hongo con la hormiga</h3>
+        <ol class="steps">
+          <li><strong>La saca del hormiguero.</strong> Dentro del nido, las demás hormigas detectarían a la infectada y la expulsarían o la matarían, una especie de «inmunidad social». El hongo necesita que salga.</li>
+          <li><strong>La lleva a un sitio muy concreto.</strong> En los estudios de David Hughes en la selva de Tailandia, las hormigas infectadas morían casi siempre a unos 25 cm del suelo, en el envés de una hoja, con la humedad y la temperatura justas para que crezca el hongo. Ni más alto ni más bajo.</li>
+          <li><strong>La obliga a morder.</strong> Hacia el mediodía, la hormiga clava las mandíbulas en el nervio de la hoja: es el «mordisco de la muerte». Ya no se suelta, ni siquiera muerta.</li>
+          <li><strong>Brota y dispara esporas.</strong> En los días siguientes sale un tallo de la cabeza de la hormiga, y las esporas caen sobre los caminos por los que pasan sus compañeras. El ciclo vuelve a empezar.</li>
+        </ol>
+        <p class="aside">Un dato curioso: un estudio de 2017 (Fredericksen y colaboradores) mostró que el hongo apenas toca el cerebro. Rodea y controla los músculos. La hormiga es como una marioneta: su cerebro sigue ahí, pero el cuerpo lo mueve otro.</p>
+        <h3>La lectura de Dawkins: el «fenotipo extendido»</h3>
+        <p>Encaja de lleno con Dawkins. En <em>El fenotipo extendido</em> (1982) sostiene que los genes no solo construyen el cuerpo de su portador: pueden expresarse fuera de él. Así como la presa del castor es un efecto de los genes del castor, la subida de la hormiga y su mordisco son un efecto de los genes del hongo. El comportamiento de la hormiga pertenece, en sentido biológico, al hongo.</p>
+        <h3>El matiz filosófico: ¿hay «objetivo»?</h3>
+        <p>Decir que el hongo «quiere» o «busca» algo es una metáfora. No hay ningún plan. Durante millones de años, los hongos cuyas variaciones llevaban a la hormiga al sitio adecuado dejaron más descendencia, y los demás desaparecieron. El resultado parece diseñado con una precisión asombrosa, pero ha salido de la selección natural.</p>
+        <p>Es la vieja cuestión de la teleología: Aristóteles veía en la naturaleza causas finales (todo tiende a un fin), y Darwin las sustituye por un mecanismo ciego que produce la apariencia de finalidad. Por eso Dawkins habla de «relojero ciego». Y por eso el ejemplo es tan inquietante: tanta precisión al servicio de nada, solo de que el hongo siga copiándose.</p>
+      </div>
+    </article>
+
+    <article class="case" id="cucaracha">
+      <div class="num">Caso 2</div>
+      <h2>La cucaracha zombi <span class="sci">(avispa esmeralda, Ampulex compressa)</span></h2>
+      <p>La avispa pica primero en el tórax y luego directamente en el cerebro de la cucaracha, que pierde la voluntad de huir. La lleva de una antena como a un perro con correa hasta su madriguera, le pone un huevo encima y la larva se la come viva.</p>
+      <div class="vids">
+        <a class="vid" href="https://www.youtube.com/watch?v=nHMppxpul5s" target="_blank" rel="noopener"><i class="play"></i><div><b>How Cockroaches Use Karate Kicks to Avoid Becoming Zombies</b><span>National Geographic. Para escapar de la picadura que las «zombifica», las cucarachas lanzan patadas rápidas a la cabeza de la avispa.</span></div></a>
+        <a class="vid" href="https://www.youtube.com/watch?v=wSwxPKola0Q" target="_blank" rel="noopener"><i class="play"></i><div><b>Emerald jewel wasp attacks cockroach in the wild</b><span>Una avispa esmeralda grabada mientras zombifica a una cucaracha en el parque Endau Rompin, en Malasia.</span></div></a>
+      </div>
+    </article>
+
+    <article class="case" id="caracol">
+      <div class="num">Caso 3</div>
+      <h2>El caracol «discoteca» <span class="sci">(Leucochloridium paradoxum)</span></h2>
+      <p>El gusano se instala en los tentáculos del caracol y los hace latir con colores vivos, como si fueran orugas. Además, le hace perder el miedo a la luz, así que el caracol sube a lo alto, donde un pájaro se lo come. Dentro del pájaro, el parásito completa su ciclo.</p>
+      <div class="vids">
+        <a class="vid" href="https://www.youtube.com/watch?v=rNYx99VtycQ" target="_blank" rel="noopener"><i class="play"></i><div><b>Leucochloridium paradoxum</b><span>Este gusano plano convierte los tentáculos del caracol en una bolsa pulsante llena de larvas que parece una oruga.</span></div></a>
+        <a class="vid" href="https://www.youtube.com/watch?v=ZO-4f41Gaf8" target="_blank" rel="noopener"><i class="play"></i><div><b>This Mind-Controlling Parasite Turns Snails Suicidal</b><span>El ciclo explicado paso a paso.</span></div></a>
+      </div>
+      <div class="deep">
+        <h3 style="margin-top:0">Un ciclo en círculo con dos huéspedes</h3>
+        <p>Los dos huéspedes son <strong>el pájaro y el caracol</strong>. El gusano necesita pasar de uno a otro para completar su vida.</p>
+        <ol class="steps">
+          <li><strong>En el pájaro.</strong> El gusano adulto vive en el intestino de un pájaro y pone huevos, que salen con sus excrementos.</li>
+          <li><strong>En el caracol.</strong> Un caracol (normalmente del género <em>Succinea</em>, el caracol ámbar) se come esos excrementos con los huevos. Dentro del caracol, las larvas forman unos sacos alargados llenos de nuevas larvas.</li>
+          <li><strong>El disfraz.</strong> Esos sacos se meten en los tentáculos del caracol, los hinchan y los hacen latir con bandas verdes y amarillas. Parecen orugas gordas moviéndose, justo lo que un pájaro querría comer.</li>
+          <li><strong>La manipulación.</strong> Lo normal es que el caracol se esconda de la luz, en lugares húmedos y oscuros. El parásito cambia eso: el caracol se vuelve más activo de día y sube a hojas altas y bien visibles. Se pone a la vista.</li>
+          <li><strong>Vuelta al pájaro.</strong> El pájaro ve la «oruga», picotea y arranca el tentáculo, o se come el caracol entero. Las larvas llegan a su intestino, se convierten en adultos y el ciclo vuelve a empezar.</li>
+        </ol>
+        <p class="aside">Un detalle: a veces el pájaro solo arranca el tentáculo, el caracol sobrevive, el tentáculo le vuelve a crecer y el parásito lo llena otra vez. El caracol sirve de cebo una y otra vez.</p>
+        <p>Es el mismo esquema que la hormiga zombi: el parásito convierte al caracol en un medio para llegar a su destino, el estómago del pájaro.</p>
+      </div>
+    </article>
+
+    <article class="case" id="oruga">
+      <div class="num">Caso 4</div>
+      <h2>La oruga guardaespaldas <span class="sci">(avispa Glyptapanteles)</span></h2>
+      <p>Quizá el caso más cruel. Las larvas de avispa se crían dentro de la oruga y luego salen perforándola. La oruga sobrevive y se queda montando guardia sobre los capullos de quienes la han devorado, atacando a cualquier depredador que se acerque, hasta morir de hambre.</p>
+      <div class="vids">
+        <a class="vid" href="https://www.youtube.com/watch?v=6lk_m1AF4Xk" target="_blank" rel="noopener"><i class="play"></i><div><b>Infected caterpillar</b><span>Una oruga de la polilla <em>Thyrinteina leucocerae</em>, huésped de esta avispa, que le cambia el comportamiento para que proteja las pupas.</span></div></a>
+        <a class="vid" href="https://www.youtube.com/watch?v=GsFoYCGlmvY" target="_blank" rel="noopener"><i class="play"></i><div><b>Voodoo Wasps Zombify Caterpillars To Protect Their Eggs</b><span>La oruga defendiendo los capullos.</span></div></a>
+      </div>
+    </article>
+
+    <article class="case" id="grillo">
+      <div class="num">Caso 5</div>
+      <h2>El grillo que se ahoga <span class="sci">(gusano crin de caballo)</span></h2>
+      <p>El gusano crece dentro del grillo comiéndose su grasa. Cuando está listo, empuja al grillo a tirarse al agua, donde el gusano sale para reproducirse y el grillo se ahoga.</p>
+      <div class="vids">
+        <a class="vid" href="https://www.youtube.com/watch?v=YB6O7jS_VBM" target="_blank" rel="noopener"><i class="play"></i><div><b>These Hairworms Eat a Cricket Alive and Control Its Mind</b><span>Deep Look. Documental breve y muy cuidado, ideal para clase.</span></div></a>
+      </div>
+    </article>
+
+    <article class="case" id="mariquita">
+      <div class="num">Caso 6</div>
+      <h2>La mariquita escudo viviente <span class="sci">(avispa Dinocampus coccinellae)</span></h2>
+      <p>La larva sale de la mariquita y teje su capullo entre las patas de esta, que se queda paralizada encima, temblando, como escudo contra los depredadores.</p>
+      <div class="vids">
+        <a class="vid" href="https://www.youtube.com/watch?v=ki_GuMQ2DXU" target="_blank" rel="noopener"><i class="play"></i><div><b>Zombie lady beetles?! A day in the life of a parasitoid wasp</b><span>El ciclo completo de la avispa.</span></div></a>
+        <a class="vid" href="https://www.youtube.com/watch?v=h0pX3E70iuU" target="_blank" rel="noopener"><i class="play"></i><div><b>Zombie ladybird beetle struggling back to life</b><span>Esta mariquita llevaba días paralizada después de que la larva se comiera buena parte de su interior y saliera. Es inquietante verla «volver».</span></div></a>
+      </div>
+    </article>
+
+    <article class="case" id="darwin">
+      <div class="num">Caso 7</div>
+      <h2>El caso de Darwin: los icneumónidos</h2>
+      <p>Son las avispas que inquietaban a Darwin. En una carta a Asa Gray (1860) le decía que no podía convencerse de que un Dios bueno y omnipotente las hubiera creado a propósito para que se alimentaran dentro de orugas vivas.</p>
+      <div class="vids">
+        <a class="vid" href="https://www.youtube.com/watch?v=YhUhkvlY23k" target="_blank" rel="noopener"><i class="play"></i><div><b>Caterpillar Eaten Alive By Wasps</b><span>BBC Earth. Una avispa parásita usa la metamorfosis de una oruga como lugar de cría para sus crías.</span></div></a>
+        <a class="vid" href="https://www.youtube.com/watch?v=ANyJVMhOpkk" target="_blank" rel="noopener"><i class="play"></i><div><b>True Facts: Parasitoid Wasps</b><span>En tono de humor, pero riguroso. A los alumnos suele encantarles.</span></div></a>
+      </div>
+    </article>
+  </div>
+</main>
+
+<footer class="band foot">
+  <div class="wrap">
+    <h2>Para pensar en clase</h2>
+    <ol class="steps">
+      <li>Si un parásito puede secuestrar la conducta de un animal con unas pocas sustancias químicas, ¿qué queda de su voluntad? ¿Y de la nuestra?</li>
+      <li>¿Tiene sentido hablar del «objetivo» del hongo? ¿Qué diferencia hay entre una causa final aristotélica y el resultado de la selección natural?</li>
+      <li>¿Refutan estos casos la existencia de un Dios bueno, o solo la de un Dios que diseña cada detalle? Comparad la conclusión de Dawkins con respuestas como la «defensa del proceso libre» de John Polkinghorne o la teodicea evolutiva de Christopher Southgate.</li>
+    </ol>
+  </div>
+</footer>
+
+</body>
+</html>
