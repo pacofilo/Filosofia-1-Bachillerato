@@ -257,3 +257,12 @@ figure.svgfig svg{display:block;margin:0 auto;border:none;background:transparent
 .c-4447bf{color:#4447bf}
 .c-800080{color:#800080}
 .c-ae1211{color:#ae1211}
+/* Bloques en color: murciélago de Nagel y dualismo de propiedades */
+.q-tesis{color:#c0392b;font-weight:bold}.q-concepto{color:#1f5fbf;font-weight:bold}.q-postura{color:#1e8449;font-weight:bold}
+.q-bloque{margin:10px 0 18px;padding:12px 16px;background:#fffdf8;border:1px solid #e3d9c6;border-left:6px solid #1f5fbf;border-radius:6px}
+.q-leyenda{font-size:.85em;background:#f4f6f9;border:1px solid #d5dbe5;border-radius:6px;padding:.4rem .8rem}.q-leyenda span{margin-right:1.1rem;display:inline-block}
+.q-tit{font-weight:bold;color:#1a3a6b;font-size:1.05em}
+.q-lista li{margin-bottom:.5rem}
+table.tabla tr.q-destacada td,table.tabla tr.q-destacada th{background:#fdf2e9}
+.q-def{background:#eef4fb;border-left:5px solid #1f5fbf;padding:.7rem 1rem;border-radius:4px}
+@media print{.q-bloque,.q-def,.q-leyenda,tr.q-destacada td{-webkit-print-color-adjust:exact;print-color-adjust:exact}}
